@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { scoreCourses, type QuizAnswers } from '@/lib/recommendation'
+import { QuizForm } from '@/components/quiz/quiz-form'
 
 export default async function QuizPage() {
   const supabase = await createClient()
@@ -42,61 +43,9 @@ export default async function QuizPage() {
     redirect(`/result?${params.toString()}`)
   }
 
-  // Minimal Typeform-like layout (server-rendered form)
   return (
-    <div className="min-h-[80vh] mx-auto max-w-xl flex flex-col items-stretch justify-center gap-8 p-6">
-      <form action={submitQuiz} className="grid gap-6">
-        <fieldset className="grid gap-2">
-          <label className="text-sm text-muted-foreground">What topic are you most curious about?</label>
-          <select name="topic" className="h-12 rounded-md border px-3">
-            <option>Leadership</option>
-            <option>Communication</option>
-            <option>Product</option>
-            <option>Finance</option>
-            <option>AI</option>
-          </select>
-        </fieldset>
-
-        <fieldset className="grid gap-2">
-          <label className="text-sm text-muted-foreground">Current experience level</label>
-          <select name="level" className="h-12 rounded-md border px-3">
-            <option>beginner</option>
-            <option>intermediate</option>
-            <option>advanced</option>
-          </select>
-        </fieldset>
-
-        <fieldset className="grid gap-2">
-          <label className="text-sm text-muted-foreground">Time per week</label>
-          <select name="weeklyTime" className="h-12 rounded-md border px-3">
-            <option value="lt3">&lt; 3h</option>
-            <option value="3to5">3–5h</option>
-            <option value="5to8">5–8h</option>
-            <option value="gt8">8h+</option>
-          </select>
-        </fieldset>
-
-        <fieldset className="grid gap-2">
-          <label className="text-sm text-muted-foreground">Preferred style</label>
-          <select name="style" className="h-12 rounded-md border px-3">
-            <option>theory</option>
-            <option>hands-on</option>
-            <option>mixed</option>
-          </select>
-        </fieldset>
-
-        <fieldset className="grid gap-2">
-          <label className="text-sm text-muted-foreground">Your main motivation</label>
-          <select name="motivation" className="h-12 rounded-md border px-3">
-            <option value="career">Career switch</option>
-            <option value="upskill">Upskill</option>
-            <option value="hobby">Hobby</option>
-            <option value="academic">Academic</option>
-          </select>
-        </fieldset>
-
-        <button type="submit" className="h-12 rounded-md bg-primary text-primary-foreground">Get my recommendations</button>
-      </form>
+    <div className="min-h-[80vh] flex items-center justify-center">
+      <QuizForm onSubmit={submitQuiz} />
     </div>
   )
 }

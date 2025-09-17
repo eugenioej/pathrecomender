@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge'
 import { NewCourseModal } from '@/components/admin/new-course-modal'
 import { FormSelect, SelectItem } from '@/components/ui/form-select'
 import { Pencil, Eye, Trash2 } from 'lucide-react'
+import Link from 'next/link'
 
 export default async function AdminCoursesPage({ searchParams }: { searchParams?: { q?: string; topic?: string } }) {
   const { isAdmin } = await requireAdmin()
@@ -57,9 +58,9 @@ export default async function AdminCoursesPage({ searchParams }: { searchParams?
     <div className="mx-auto max-w-6xl p-6 grid gap-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Courses Catalog</h1>
-        <a href="/protected/admin/courses?modal=new" className="cursor-pointer">
+        <Link href="/protected/admin/courses?modal=new" className="cursor-pointer">
           <Button className="cursor-pointer">New course</Button>
-        </a>
+        </Link>
       </div>
 
       {/* New course modal (client-controlled for consistent hydration) */}
@@ -114,7 +115,7 @@ export default async function AdminCoursesPage({ searchParams }: { searchParams?
               <Input id="weekly_time_hours" type="number" name="weekly_time_hours" min={1} max={40} defaultValue={3} />
             </div>
             <div className="flex items-center justify-end gap-3 pt-2">
-              <a href="/protected/admin/courses" className="text-sm underline cursor-pointer">Cancel</a>
+              <Link href="/protected/admin/courses" className="text-sm underline cursor-pointer">Cancel</Link>
               <Button type="submit" className="cursor-pointer">Add course</Button>
             </div>
           </form>
@@ -154,9 +155,9 @@ export default async function AdminCoursesPage({ searchParams }: { searchParams?
                   </div>
                   <p className="text-xs text-muted-foreground line-clamp-3">{c.description}</p>
                   <div className="flex items-center gap-1.5 pt-1 group">
-                    <a className="p-1.5 rounded-md hover:bg-accent cursor-pointer text-muted-foreground hover:text-foreground transition-colors" title="Edit" href={`/protected/admin/courses/${c.id}`}>
+                    <Link className="p-1.5 rounded-md hover:bg-accent cursor-pointer text-muted-foreground hover:text-foreground transition-colors" title="Edit" href={`/protected/admin/courses/${c.id}`}>
                       <Pencil className="size-3.5" />
-                    </a>
+                    </Link>
                     <a className="p-1.5 rounded-md hover:bg-accent cursor-pointer text-muted-foreground hover:text-foreground transition-colors" title="Open" href={c.link} target="_blank" rel="noreferrer">
                       <Eye className="size-3.5" />
                     </a>

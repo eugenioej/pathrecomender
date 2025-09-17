@@ -2,6 +2,7 @@
 
 import { useSearchParams, useRouter } from 'next/navigation'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import Link from 'next/link'
 import * as React from 'react'
 
 export function NewCourseModal({ children }: { children: React.ReactNode }) {
@@ -17,7 +18,7 @@ export function NewCourseModal({ children }: { children: React.ReactNode }) {
         {children}
       </DialogContent>
       <DialogFooter>
-        <a href="/protected/admin/courses" className="text-sm underline cursor-pointer">Cancel</a>
+        <Link href="/protected/admin/courses" className="text-sm underline cursor-pointer">Cancel</Link>
       </DialogFooter>
     </Dialog>
   )

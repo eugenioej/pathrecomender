@@ -9,9 +9,10 @@ import { LogoutButton } from '@/components/logout-button'
 
 interface MobileNavProps {
   isLoggedIn: boolean
+  isAdmin?: boolean
 }
 
-export function MobileNav({ isLoggedIn }: MobileNavProps) {
+export function MobileNav({ isLoggedIn, isAdmin = false }: MobileNavProps) {
   const [open, setOpen] = React.useState(false)
   return (
     <div className="flex md:hidden">
@@ -28,11 +29,17 @@ export function MobileNav({ isLoggedIn }: MobileNavProps) {
               </Button>
             </div>
             <nav className="grid gap-2 text-sm">
-              <Link className="hover:underline" href="/quiz" onClick={() => setOpen(false)}>Quiz</Link>
-              <Link className="hover:underline" href="/catalog" onClick={() => setOpen(false)}>Catalog</Link>
-              <Link className="hover:underline" href="/protected" onClick={() => setOpen(false)}>Dashboard</Link>
+              <Link className="hover:underline cursor-pointer" href="/quiz" onClick={() => setOpen(false)}>Quiz</Link>
+              <Link className="hover:underline cursor-pointer" href="/catalog" onClick={() => setOpen(false)}>Catalog</Link>
+              <Link className="hover:underline cursor-pointer" href="/protected" onClick={() => setOpen(false)}>Dashboard</Link>
+              {isAdmin && (
+                <>
+                  <Link className="hover:underline cursor-pointer" href="/protected/admin/courses" onClick={() => setOpen(false)}>Courses Edit</Link>
+                  <Link className="hover:underline cursor-pointer" href="/protected/admin/users" onClick={() => setOpen(false)}>Users</Link>
+                </>
+              )}
               {!isLoggedIn ? (
-                <Link className="hover:underline" href="/auth/login" onClick={() => setOpen(false)}>Login</Link>
+                <Link className="hover:underline cursor-pointer" href="/auth/login" onClick={() => setOpen(false)}>Login</Link>
               ) : (
                 <div>
                   <LogoutButton />

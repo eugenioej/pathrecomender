@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { FormSelect, SelectItem } from '@/components/ui/form-select'
+import Link from 'next/link'
 
 export default async function EditCoursePage({ params }: { params: { id: string } }) {
   const { isAdmin } = await requireAdmin()
@@ -95,7 +96,7 @@ export default async function EditCoursePage({ params }: { params: { id: string 
             </div>
             <div className="flex gap-3">
               <Button type="submit" className="cursor-pointer">Save changes</Button>
-              <a className="underline text-sm self-center cursor-pointer text-muted-foreground hover:text-foreground" href="/protected/admin/courses">Cancel</a>
+              <Link className="underline text-sm self-center cursor-pointer text-muted-foreground hover:text-foreground" href="/protected/admin/courses">Cancel</Link>
             </div>
           </form>
         </CardContent>

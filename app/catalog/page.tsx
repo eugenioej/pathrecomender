@@ -17,7 +17,7 @@ export default async function CatalogPage() {
             <div className="p-4 grid gap-2">
               <div className="font-medium line-clamp-1">{c.title}</div>
               <p className="text-xs text-muted-foreground line-clamp-3">{c.description}</p>
-              <a className="text-sm underline" href={c.link} target="_blank" rel="noreferrer">Open on Udemy</a>
+              <a className="text-sm underline cursor-pointer" href={c.link} target="_blank" rel="noreferrer">Open on Udemy</a>
             </div>
           </div>
         ))}
